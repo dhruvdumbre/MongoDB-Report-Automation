@@ -1,0 +1,4 @@
+# Edit your schedule with:  crontab -e
+# Run the daily report every day at 07:00.
+# Minute Hour Day Month Weekday  command
+0 7 * * * cd /path/to/mongodb-report-automation && /path/to/venv/bin/python daily_report.py >> logs/cron.log 2>&1

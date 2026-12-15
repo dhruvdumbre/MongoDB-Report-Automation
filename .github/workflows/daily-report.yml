@@ -1,0 +1,57 @@
+# DEMO workflow: starts a temporary MongoDB, seeds FAKE data, runs the daily
+# report and uploads the CSVs. (A GitHub runner cannot reach your local
+# database, so for a demo we create a throwaway one.)
+name: Daily report (demo)
+
+on:
+  schedule:
+    - cron: "0 6 * * *"      # every day at 06:00 UTC
+  workflow_dispatch:         # lets you start it manually with a button
+
+jobs:
+  daily-report:
+    runs-on: ubuntu-latest
+
+    services:
+      mongo:
+        image: mongo:7
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.runCommand({ping:1})'"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      # Throwaway DB with no password; fine because it only lives during this job.
+      # With a REAL database you would use GitHub Secrets instead.
+      MONGO_URI: mongodb://localhost:27017/insurance_demo
+      MONGO_ADMIN_URI: mongodb://localhost:27017/insurance_demo
+      DB_NAME: insurance_demo
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Seed fake data
+        run: python seed.py
+
+      - name: Run daily report
+        run: python daily_report.py
+
+      - name: Upload CSV files
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-reports
+          path: |
+            output/*.csv
+            logs/*.log
