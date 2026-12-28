@@ -11,13 +11,13 @@ BASE_DIR = Path(__file__).parent
 MONGO_URI = os.getenv("MONGO_URI", "")
 MONGO_ADMIN_URI = os.getenv("MONGO_ADMIN_URI", "")
 DB_NAME = os.getenv("DB_NAME", "insurance_demo")
-OUTPUT_DIR = BASE_DIR / os.getenv("OUTPUT_DIR", "outupt")
+OUTPUT_DIR = BASE_DIR / os.getenv("OUTPUT_DIR", "output")
 LOG_DIR = BASE_DIR / "logs"
 
-def steup_logging(log_file=None):
+def setup_logging(log_file=None):
     handlers = [logging.StreamHandler()]
     if log_file:
-        Path(log_file).parent.mkdir(parents=True, exists_ok=True)
+        Path(log_file).parent.mkdir(parents=True, exist_ok=True)
         handlers.append(logging.FileHandler(log_file))
     logging.basicConfig(
         level=logging.INFO,
