@@ -24,7 +24,7 @@ def _run(name, start, end):
         raise HTTPException(status_code=503, detail="Database unavailable.")
     return {
         "report": name,
-        "from": start.isofromat(),
+        "from": start.isoformat(),
         "to": end.isoformat(),
         "row_count": len(df),
         "data": json.loads(df.to_json(orient="records")),
