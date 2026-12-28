@@ -28,7 +28,7 @@ def main():
     parser.add_argument("--to", dest="end", required=True, type=parse_date, help="End date YYYY-MM-DD (included)")
     args = parser.parse_args()
 
-    config.steup_logging()
+    config.setup_logging()
     try:
         df = run_report(args.report, args.start, args.end)
         path = save_csv(df, f"{args.report}_{args.start}_to_{args.end}.csv")
