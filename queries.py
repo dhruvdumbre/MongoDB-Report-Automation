@@ -71,7 +71,7 @@ def _premium_by_region(start,end):
             "total_premium": {"$sum": "$premium"},
             "policy_count": {"$sum": 1},
         }},
-        {"$sort": {"total_prmium": -1}},
+        {"$sort": {"total_premium": -1}},
         {"$project": {
             "_id": 0,
             "region": "$_id",
