@@ -9,7 +9,7 @@ from queries import REPORTS, run_report
 
 logger = logging.getLogger(__name__)
 
-def pares_date(text):
+def parse_date(text):
     try:
         return datetime.strptime(text, "%Y-%m-%d").date()
     except ValueError:
@@ -24,8 +24,8 @@ def save_csv(df, filename):
 def main():
     parser = argparse.ArgumentParser(description="Run a predefined MongoDB report.")
     parser.add_argument("--report", required=True, choices=list(REPORTS), help="Which report to run")
-    parser.add_argument("--from", dest="start", required=True, type=pares_date, help="Start date YYYY-MM-DD")
-    parser.add_argument("--to", dest="end", required=True, type=pares_date, help="End date YYYY-MM-DD (included)")
+    parser.add_argument("--from", dest="start", required=True, type=parse_date, help="Start date YYYY-MM-DD")
+    parser.add_argument("--to", dest="end", required=True, type=parse_date, help="End date YYYY-MM-DD (included)")
     args = parser.parse_args()
 
     config.steup_logging()
